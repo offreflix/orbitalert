@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="OrbitAlert — Plataforma Inteligente de Alertas de Risco com Dados Satelitais" />
+  <title>OrbitAlert — Plataforma Inteligente de Alertas de Risco</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================= -->
+  <!-- TELA DE LOGIN                                                  -->
+  <!-- ============================================================= -->
+  <div id="login" class="login-screen">
+    <div class="login-aside">
+      <div class="login-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22"></path>
+            <ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(45 12 12)"></ellipse>
+          </svg>
+        </span>
+        <div>
+          <p class="logo-name">OrbitAlert</p>
+          <p class="logo-tag">Inteligência de Risco a partir da Órbita</p>
+        </div>
+      </div>
+
+      <h1 class="login-headline">Transformando dados satelitais em decisões que salvam vidas.</h1>
+      <p class="login-sub">
+        O OrbitAlert centraliza imagens de satélite, dados climáticos e registros
+        históricos em alertas de risco claros e acionáveis para municípios e
+        equipes da Defesa Civil.
+      </p>
+
+      <ul class="login-points">
+        <li><span class="dot dot-cyan"></span> Classificação de risco por região em tempo real</li>
+        <li><span class="dot dot-blue"></span> Recomendações preventivas geradas por IA</li>
+        <li><span class="dot dot-green"></span> Alertas de emergência multicanal com um clique</li>
+      </ul>
+
+      <div class="login-sdg">
+        <span class="sdg-chip">ODS 9</span>
+        <span class="sdg-chip">ODS 11</span>
+        <span class="sdg-chip">ODS 13</span>
+        <span class="login-sdg-label">FIAP Global Solution · Indústria Espacial</span>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <form id="login-form" class="login-card" novalidate>
+        <h2>Acesse sua central de controle</h2>
+        <p class="login-card-sub">Entre com sua conta de gestor municipal.</p>
+
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="login-email" value="gestor@cidade.gov" autocomplete="username" required />
+        </label>
+
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="login-password" value="orbit2026" autocomplete="current-password" required />
+        </label>
+
+        <div class="login-row">
+          <label class="checkbox"><input type="checkbox" checked /> Lembrar deste dispositivo</label>
+          <a href="#" class="link-muted" onclick="return false">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Acessar Painel
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+
+        <p class="login-hint">As credenciais de demonstração já estão preenchidas — basta clicar em <strong>Acessar Painel</strong>.</p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================= -->
+  <!-- ESTRUTURA DO APLICATIVO                                        -->
+  <!-- ============================================================= -->
+  <div id="app" class="app hidden">
+
+    <!-- Barra lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-mark sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"></circle>
+            <path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22"></path>
+            <ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(45 12 12)"></ellipse>
+          </svg>
+        </span>
+        <span class="sidebar-name">OrbitAlert</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+          <span>Painel</span>
+        </button>
+        <button class="nav-item" data-view="region">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11a7 7 0 0 1 14 0c0 5.3-7 11-7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+          <span>Detalhes da Região</span>
+        </button>
+        <button class="nav-item" data-view="alert">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9z"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span>Gerar Alerta</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"></path></svg>
+          <span>Relatórios</span>
+        </button>
+        <button class="nav-item" data-view="innovation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8a2 2 0 0 0-3 0z"></path><path d="M12 15l-3-3a11 11 0 0 1 7-8c2.5 0 5 2.5 5 5a11 11 0 0 1-8 7z"></path><circle cx="15" cy="9" r="1.4"></circle></svg>
+          <span>Inovação</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill"><span class="dot dot-green pulse"></span> Link de satélite ativo</div>
+        <button class="nav-item logout" id="logout-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          <span>Sair</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Área principal -->
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+        </button>
+        <div class="topbar-titles">
+          <h1 id="page-title">Painel de Controle</h1>
+          <p id="page-subtitle">Monitoramento ao vivo · Região Metropolitana de Riomar</p>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <div class="topbar-user">
+            <div class="avatar">DC</div>
+            <div class="topbar-user-info">
+              <strong>Defesa Civil</strong>
+              <span>Gestor Público</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+
+        <!-- ============================ PAINEL ============================ -->
+        <section id="view-dashboard" class="view active">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Painel operacional</span>
+              <h2>Situação de risco metropolitana</h2>
+            </div>
+            <div class="head-actions">
+              <span class="updated" id="last-updated"></span>
+              <button class="btn btn-ghost" id="refresh-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                Atualizar dados
+              </button>
+            </div>
+          </div>
+
+          <!-- Cards de KPI -->
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <!-- Mapa + lista de regiões -->
+          <div class="dash-split">
+            <div class="card map-card">
+              <div class="card-head">
+                <h3>Mapa simulado da cidade</h3>
+                <div class="risk-legend">
+                  <span><i class="lg low"></i> Baixo</span>
+                  <span><i class="lg moderate"></i> Moderado</span>
+                  <span><i class="lg high"></i> Alto</span>
+                  <span><i class="lg critical"></i> Crítico</span>
+                </div>
+              </div>
+              <div class="map-wrap" id="map-wrap"></div>
+              <p class="map-hint">Selecione uma zona no mapa ou uma região na lista para ver os detalhes.</p>
+            </div>
+
+            <div class="card region-list-card">
+              <div class="card-head">
+                <h3>Regiões Monitoradas</h3>
+                <span class="count-pill" id="region-count"></span>
+              </div>
+              <div class="region-list" id="region-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ DETALHES DA REGIÃO ============================ -->
+        <section id="view-region" class="view">
+          <div id="region-detail"></div>
+        </section>
+
+        <!-- ============================ GERAR ALERTA ============================ -->
+        <section id="view-alert" class="view">
+          <div id="alert-screen"></div>
+        </section>
+
+        <!-- ============================ RELATÓRIOS ============================ -->
+        <section id="view-reports" class="view">
+          <div id="reports-screen"></div>
+        </section>
+
+        <!-- ============================ INOVAÇÃO / SOBRE ============================ -->
+        <section id="view-innovation" class="view">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Sobre · Inovação</span>
+              <h2>Conectando a economia espacial aos problemas da Terra</h2>
+            </div>
+          </div>
+
+          <div class="innovation-hero card">
+            <div class="innovation-hero-text">
+              <h3>O OrbitAlert não é apenas mais um painel climático.</h3>
+              <p>
+                É uma camada de decisão posicionada entre a infraestrutura orbital e a
+                gestão pública local. Os satélites já observam enchentes, incêndios,
+                umidade do solo e anomalias de calor todos os dias — mas esses dados são
+                técnicos, fragmentados e distantes do agente da Defesa Civil de uma
+                cidade pequena, que tem minutos para agir. O OrbitAlert elimina essa
+                distância.
+              </p>
+              <div class="sdg-row">
+                <div class="sdg-card">
+                  <strong>ODS 9</strong>
+                  <span>Indústria, Inovação e Infraestrutura</span>
+                </div>
+                <div class="sdg-card">
+                  <strong>ODS 11</strong>
+                  <span>Cidades e Comunidades Sustentáveis</span>
+                </div>
+                <div class="sdg-card">
+                  <strong>ODS 13</strong>
+                  <span>Ação Contra a Mudança Global do Clima</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="innovation-grid">
+            <div class="card feature-card">
+              <span class="feature-ic">🛰️</span>
+              <h4>Inteligência satelital, localizada</h4>
+              <p>Combina a observação orbital com registros municipais para gerar um risco relevante para um bairro específico, e não uma previsão genérica.</p>
+            </div>
+            <div class="card feature-card">
+              <span class="feature-ic">🧠</span>
+              <h4>De dados técnicos à ação clara</h4>
+              <p>Uma camada de lógica de IA converte indicadores em uma única classificação e em uma ação recomendada que o gestor pode executar imediatamente.</p>
+            </div>
+            <div class="card feature-card">
+              <span class="feature-ic">🏙️</span>
+              <h4>Feito para cidades pequenas e médias</h4>
+              <p>Sem necessidade de equipe de dados. A interface foi pensada para gestores que precisam de respostas, não de camadas geoespaciais brutas.</p>
+            </div>
+            <div class="card feature-card">
+              <span class="feature-ic">📡</span>
+              <h4>Conectado a canais reais</h4>
+              <p>Os alertas chegam aos cidadãos por WhatsApp, SMS, e-mail e painéis públicos — os canais que as comunidades já utilizam.</p>
+            </div>
+            <div class="card feature-card">
+              <span class="feature-ic">🌱</span>
+              <h4>Resiliência e sustentabilidade</h4>
+              <p>Decisões preventivas reduzem perdas ambientais e econômicas e protegem as populações mais vulneráveis.</p>
+            </div>
+            <div class="card feature-card">
+              <span class="feature-ic">🔌</span>
+              <h4>Integrações futuras</h4>
+              <p>A versão real pode se integrar à NASA, à ESA, a APIs públicas de clima, a sensores IoT e a modelos preditivos de IA.</p>
+            </div>
+          </div>
+
+          <div class="card future-card">
+            <h3>Caminho até a plataforma real</h3>
+            <div class="future-flow">
+              <div class="future-step"><span>Agora</span><p>Protótipo funcional com dados de satélite e clima simulados</p></div>
+              <div class="future-arrow">→</div>
+              <div class="future-step"><span>Próximo</span><p>Integração ao vivo com dados abertos da NASA e da ESA e APIs de clima</p></div>
+              <div class="future-arrow">→</div>
+              <div class="future-step"><span>Depois</span><p>Sensores IoT em campo + modelos preditivos de risco com IA</p></div>
+              <div class="future-arrow">→</div>
+              <div class="future-step"><span>Escala</span><p>SaaS para cidades, agricultura, seguros e logística + aplicativo para cidadãos</p></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Notificação -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
