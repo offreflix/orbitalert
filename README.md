@@ -149,8 +149,7 @@ A apresentação (pitch deck) está no arquivo **`presentation.html`** e está p
    - **Opções:** ative *Gráficos de plano de fundo*
 4. Clique em **Salvar**. Você terá um PDF limpo, em paisagem, com 10 slides — um slide por página.
 
-> Antes de exportar, substitua os campos: `[INSERIR NOME COMPLETO]`, `[INSERIR RM]`
-> e `[INSERIR LINK DO PROTÓTIPO]` em `presentation.html`.
+> Antes de exportar, ative *Gráficos de plano de fundo* na caixa de impressão.
 
 ---
 
@@ -220,10 +219,10 @@ A versão real do OrbitAlert pode evoluir para um SaaS completo de inteligência
 ## 🏛️ Informações Acadêmicas
 
 - **Projeto:** OrbitAlert — Plataforma Inteligente de Alertas de Risco com Dados Satelitais
-- **Nome completo:** [INSERIR NOME COMPLETO]
-- **RM:** [INSERIR RM]
+- **Integrantes:** Jason Lopes Figueiredo (RM 559562) · João Victor Sabino Souto (RM 559949)
 - **Curso:** Análise e Desenvolvimento de Sistemas
 - **Desafio:** FIAP Global Solution — Indústria Espacial
+- **Protótipo navegável:** https://offreflix.github.io/orbitalert/
 - **Vídeo do pitch:** https://youtu.be/b7m0ycQ8rWk
 
 ---
